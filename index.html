@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20342e">
+  <meta name="description" content="Nagarajan M — Electronics and Communication Engineering student exploring ASIC design, embedded engineering, FPGA, PCB design and hardware bring-up.">
+  <title>Nagarajan M — ECE, ASIC & Embedded Engineering</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1ede3;
+      --panel: #fbf9f3;
+      --panel-2: #e7e1d5;
+      --line: #d2c9b8;
+      --text: #252923;
+      --muted: #686b62;
+      --mint: #a55437;
+      --cyan: #36564b;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .mark { font-size: .88rem; font-weight: 760; letter-spacing: .08em; text-decoration: none; }
+    .mark span { color: var(--mint); }
+    nav { display: flex; gap: 27px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .84rem; }
+    nav a:hover { color: var(--mint); }
+    .nav-cta { border: 1px solid var(--line); border-radius: 2px; color: var(--text); padding: 8px 14px; }
+    .hero { position: relative; min-height: 590px; display: grid; align-items: center; padding: 74px 0 88px; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; z-index: -1; width: 390px; height: 390px; right: -105px; top: 75px; border: 1px solid #a5543730; border-radius: 2px; transform: rotate(45deg); box-shadow: 0 0 0 38px #a5543707, 0 0 0 76px #a5543705; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 70px; align-items: center; }
+    .eyebrow { color: var(--mint); font-size: .75rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+    h1 { font-family: var(--serif); font-size: clamp(3.4rem, 7.5vw, 6.6rem); line-height: .98; letter-spacing: -.055em; font-weight: 500; margin: 23px 0 23px; }
+    h1 em { color: var(--mint); font-weight: 500; }
+    .hero-copy { color: #5c625c; max-width: 600px; font-size: 1.04rem; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .button { display: inline-flex; align-items: center; gap: 10px; border-radius: 2px; padding: 12px 18px; font-size: .88rem; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { color: #fffaf3; background: var(--mint); }
+    .button.secondary { border: 1px solid var(--line); color: var(--text); }
+    .hero-card { border: 1px solid #283b34; border-radius: 4px; background: #20342e; color: #f5f0e7; padding: 25px; box-shadow: 0 22px 50px #33281b20; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; color: #c7cec4; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+    .live { display: inline-flex; align-items: center; gap: 7px; color: var(--mint); }
+    .live::before { content: ""; width: 7px; height: 7px; background: var(--mint); border-radius: 50%; }
+    .chip-graphic { height: 220px; margin: 25px 0 18px; border: 1px solid #61716a; border-radius: 3px; display: grid; place-items: center; position: relative; overflow: hidden; background: repeating-linear-gradient(0deg, transparent 0 29px, #fff1 30px), repeating-linear-gradient(90deg, transparent 0 29px, #fff1 30px); }
+    .chip { width: 118px; height: 118px; border: 1px solid var(--cyan); border-radius: 3px; transform: rotate(45deg); display: grid; place-items: center; }
+    .chip-inner { width: 78px; height: 78px; border: 1px solid #d6a98f; border-radius: 2px; display: grid; place-items: center; color: #d6a98f; font-size: .7rem; letter-spacing: .1em; transform: rotate(-45deg); }
+    .trace { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: .6; }
+    .trace.one { width: 45%; top: 35%; left: 0; }.trace.two { width: 35%; bottom: 31%; right: 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+    .hero-card .stat span { color: #c7cec4; font-size: .69rem; }.stat strong { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .kicker { color: var(--mint); font-size: .7rem; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { font-family: var(--serif); font-size: clamp(2.25rem, 4vw, 3.45rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; margin: 9px 0 0; }
+    .section-note { max-width: 370px; color: var(--muted); font-size: .9rem; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; }
+    .about-lead { font-family: var(--serif); font-size: 1.55rem; line-height: 1.42; margin: 0; color: #30382f; }
+    .about-body { color: var(--muted); margin: 0 0 18px; }
+    .edu { margin-top: 30px; padding: 18px 20px; border-left: 2px solid var(--mint); background: #fffaf3; }
+    .edu strong { display: block; }.edu span { color: var(--muted); font-size: .87rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { cursor: pointer; font: inherit; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 2px; padding: 8px 13px; font-size: .75rem; }
+    .filter:hover, .filter.active { color: var(--bg); border-color: var(--mint); background: var(--mint); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project { display: flex; flex-direction: column; min-height: 325px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); padding: 23px; transition: border-color .2s, transform .2s; box-shadow: 0 5px 16px #3a342815; }
+    .project:hover { border-color: #8ab45b; transform: translateY(-3px); }
+    .project[hidden] { display: none; }
+    .project-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--cyan); font-size: .67rem; text-transform: uppercase; letter-spacing: .11em; }
+    .project-no { color: #75817b; font-variant-numeric: tabular-nums; }
+    .project h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; line-height: 1.2; margin: 24px 0 10px; }
+    .project p { color: var(--muted); font-size: .85rem; margin: 0; }
+    .project ul { color: #50584f; font-size: .81rem; padding-left: 18px; margin: 15px 0; }
+    .project li + li { margin-top: 5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 17px; }
+    .tag { background: #eee9de; border: 1px solid #ddd4c4; color: #49534b; border-radius: 2px; padding: 4px 8px; font-size: .66rem; }
+    .timeline { display: grid; gap: 0; border-left: 1px solid var(--line); margin-left: 8px; }
+    .role { display: grid; grid-template-columns: 190px 1fr; gap: 34px; padding: 0 0 38px 27px; position: relative; }
+    .role:last-child { padding-bottom: 0; }
+    .role::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px var(--bg); }
+    .role-date { color: var(--mint); font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; }
+    .role h3 { margin: 0; font-size: 1.1rem; }.role-title { color: var(--muted); font-size: .83rem; }
+    .role ul { color: #50584f; padding-left: 18px; margin: 12px 0 0; font-size: .85rem; }.role li + li { margin-top: 5px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .skill-box { border: 1px solid var(--line); background: var(--panel); border-radius: 3px; padding: 19px; }
+    .skill-box h3 { color: var(--mint); margin: 0 0 8px; font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; }
+    .skill-box p { color: #50584f; font-size: .84rem; margin: 0; }
+    .award { border: 1px solid var(--line); background: var(--panel); border-radius: 3px; padding: 22px 25px; display: flex; gap: 18px; align-items: center; }
+    .award-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid var(--mint); border-radius: 50%; background: #a5543710; color: var(--mint); font-size: 1.2rem; }
+    .award strong { display: block; }.award span { color: var(--muted); font-size: .84rem; }
+    .contact { background: #20342e; color: #f5f0e7; border-top: 0; }
+    .contact h2 { color: #f5f0e7; }.contact-copy { color: #c7cec4; }.contact-links a span { color: #c7cec4; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
+    .contact-copy { color: #c7cec4; max-width: 490px; }.contact-links { display: grid; gap: 10px; }
+    .contact-links a { display: flex; justify-content: space-between; text-decoration: none; border-bottom: 1px solid #ffffff35; padding: 11px 0; font-size: .88rem; }.contact-links a span { color: #c7cec4; }.contact-links a:hover { color: #d6a98f; }
+    footer { padding: 22px 0; color: #666b62; font-size: .72rem; display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 780px) {
+      .wrap { width: min(100% - 32px, 600px); }.topbar { height: 65px; } nav { gap: 14px; } nav a:not(.nav-cta) { display: none; }
+      .hero { min-height: auto; padding: 65px 0; }.hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }.hero-card { max-width: 480px; }.hero::after { right: -350px; }
+      section { padding: 66px 0; }.section-head { display: block; }.section-note { margin-top: 14px; }.project-grid { grid-template-columns: 1fr; }.project { min-height: 290px; }.skills-grid { grid-template-columns: repeat(2, 1fr); }.role { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 450px) { .skills-grid { grid-template-columns: 1fr; }.stats { gap: 5px; }.stat span { font-size: .62rem; } h1 { font-size: 3.3rem; } footer { flex-direction: column; gap: 4px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="mark" href="#top">NAGARAJAN<span>.</span>M</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+      <a class="nav-cta" href="#contact">Let’s talk ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Electronics & communication · VIT</div>
+          <h1>From silicon<br>to <em>systems.</em></h1>
+          <p class="hero-copy">I’m Nagarajan M, an ECE student drawn to the full engineering journey—from chip design and adaptive DSP to embedded firmware, PCB development, and hardware bring-up. This portfolio gathers my work across all of those areas.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">Explore my work <span>↓</span></a>
+            <a class="button secondary" href="mailto:nagarajanmn2006@gmail.com">Get in touch ↗</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Portfolio highlights">
+          <div class="card-top"><span>Engineering portfolio</span><span class="live">Building</span></div>
+          <div class="chip-graphic" aria-hidden="true"><i class="trace one"></i><i class="trace two"></i><div class="chip"><div class="chip-inner">STM32</div></div></div>
+          <div class="stats"><div class="stat"><strong>8</strong><span>Projects</span></div><div class="stat"><strong>2</strong><span>Internships</span></div><div class="stat"><strong>8.91</strong><span>CGPA / 10</span></div></div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div><div class="kicker">A little about me</div><p class="about-lead">I want to spend my time close to the hardware: understanding a design, building it, and bringing it to life.</p></div>
+        <div>
+          <p class="about-body">I’m keen to grow in ASIC and chip design, embedded engineering, hardware bring-up, and PCB development. I enjoy asking questions, working at the bench, and tracing a problem from the schematic through firmware and signals until the whole system works together.</p>
+          <p class="about-body">My portfolio brings together all of my work across VLSI layout, adaptive DSP on FPGA, embedded systems, instrumentation, robotics, PCB design, and edge-to-cloud software. I’m looking for opportunities to learn from experienced engineers and contribute to practical hardware projects.</p>
+          <div class="edu"><strong>Vellore Institute of Technology</strong><span>B.Tech, Electronics and Communication Engineering · 2024–2028</span><br><span>Vellore, India · CGPA 8.91</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">My work</div><h2>Projects across disciplines.</h2></div><p class="section-note">A broad view of my engineering work: chips, signal processing, embedded systems, instrumentation, robotics, PCBs, and software.</p></div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">All projects</button><button class="filter" type="button" data-filter="embedded" aria-pressed="false">Embedded</button><button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button><button class="filter" type="button" data-filter="fpga" aria-pressed="false">FPGA & PCB</button><button class="filter" type="button" data-filter="vlsi" aria-pressed="false">VLSI</button>
+        </div>
+        <div class="project-grid" style="margin-top:18px">
+          <article class="project" data-category="embedded"><div class="project-meta"><span>Embedded systems</span><span class="project-no">01 / 08</span></div><h3>Optical Thickness Measurement System</h3><p>An STM32F411 based industrial measurement system using a TCD1304 linear CCD sensor.</p><ul><li>Generated synchronized 2 MHz CCD timing and handled 4,000 ADC samples per frame with timer-triggered ADC and DMA.</li><li>Built real-time edge detection, USB CDC communication, and a custom SPI driver for a 2.42-inch OLED.</li><li>Calibrated and validated the system; the embedded resume reports 95% measurement accuracy.</li></ul><div class="tags"><span class="tag">STM32F411</span><span class="tag">TCD1304</span><span class="tag">ADC + DMA</span><span class="tag">USB CDC</span></div></article>
+          <article class="project" data-category="embedded"><div class="project-meta"><span>Embedded / CAN</span><span class="project-no">02 / 08</span></div><h3>Industrial CAN Security Gateway</h3><p>Interrupt-driven firmware for isolating an industrial CAN network and filtering traffic.</p><ul><li>Implemented allow-list filtering and five layers of protection with fail-safe behavior and a status dashboard.</li><li>Wrote a custom SPI driver for an MCP2515 controller and configured a stable 500 kbps CAN bus.</li><li>Used a logic analyzer to validate network isolation and debug spoofed frames.</li></ul><div class="tags"><span class="tag">STM32F103</span><span class="tag">MCP2515</span><span class="tag">CAN</span><span class="tag">SPI</span><span class="tag">ESP32</span></div></article>
+          <article class="project" data-category="vlsi"><div class="project-meta"><span>VLSI design</span><span class="project-no">03 / 08</span></div><h3>Schmitt-Trigger-Driven 10T SRAM</h3><p>A single-ended 10-transistor SRAM cell designed and simulated with GPDK090 at a 1 V supply.</p><ul><li>Used a Schmitt-trigger feedback branch and controlled write-assist devices to improve noise immunity.</li><li>Created the layout in Cadence Virtuoso and ran Assura DRC and LVS checks.</li><li>Examined storage-node and bitline behavior in transient simulation.</li></ul><div class="tags"><span class="tag">Cadence Virtuoso</span><span class="tag">Spectre</span><span class="tag">Assura</span><span class="tag">DRC / LVS</span></div></article>
+          <article class="project" data-category="embedded"><div class="project-meta"><span>Robotics / embedded</span><span class="project-no">04 / 08</span></div><h3>Rover Motor Controller</h3><p>STM32 motor-control firmware for a four-wheel rover platform.</p><ul><li>Used interrupt-driven UART commands and hardware PWM timers for independent wheel-speed control.</li><li>Implemented and validated differential-drive logic for directional control and traversal.</li></ul><div class="tags"><span class="tag">STM32</span><span class="tag">PWM</span><span class="tag">UART</span><span class="tag">Motor control</span></div></article>
+          <article class="project" data-category="fpga"><div class="project-meta"><span>FPGA / adaptive DSP</span><span class="project-no">05 / 08</span></div><h3>Adaptive LMS Noise Cancellation</h3><p>A 32-tap adaptive LMS filter for real-time hum cancellation, implemented in Verilog with a CSD-based, division-free normalization path.</p><ul><li>Added variable step-size control to tune filter adaptation and convergence.</li><li>Reduced FPGA LUT usage by 40% compared with the baseline implementation.</li><li>Built the signal path for FPGA demonstration and live output monitoring.</li></ul><div class="tags"><span class="tag">Adaptive LMS</span><span class="tag">Variable step size</span><span class="tag">Verilog</span><span class="tag">Intel FPGA</span></div></article>
+          <article class="project" data-category="fpga"><div class="project-meta"><span>PCB design</span><span class="project-no">06 / 08</span></div><h3>Two-Layer Power Distribution Board</h3><p>A two-layer PCB designed for power distribution.</p><ul><li>Board design work using KiCad.</li></ul><div class="tags"><span class="tag">KiCad</span><span class="tag">PCB</span></div></article>
+          <article class="project" data-category="embedded"><div class="project-meta"><span>Avionics · In progress</span><span class="project-no">07 / 08</span></div><h3>Avionics Project</h3><p>Currently in progress. Project overview and technical details to be added.</p><div class="tags"><span class="tag">Avionics</span><span class="tag">In progress</span></div></article>
+          <article class="project" data-category="software"><div class="project-meta"><span>Software · Edge + cloud</span><span class="project-no">08 / 08</span></div><h3>Smart Grid Fault Classification</h3><p>An edge-to-cloud prototype that analyzes six-channel electrical waveform data and classifies grid faults with a Random Forest model.</p><ul><li>ESP32 edge logic calculates RMS and peak-to-peak changes, then forwards anomalous waveform data for classification.</li><li>Built Python feature extraction and a Random Forest pipeline, with a dashboard for predicted class, probability distribution, and waveform preview.</li><li>Hosted the dashboard and receiver API on AWS EC2 for cloud-side monitoring.</li><li>On 61 real recordings, 3-class cross-validation reached 86.9% accuracy and 0.832 macro-F1. Arc_SPEF is a prototype label trained from one synthetic sample.</li></ul><div class="tags"><span class="tag">Random Forest</span><span class="tag">Python</span><span class="tag">ESP32</span><span class="tag">AWS EC2</span><span class="tag">Streamlit</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Where I’ve learned</div><h2>Experience.</h2></div><p class="section-note">Internships and team work that turned classroom concepts into practical experience.</p></div>
+        <div class="timeline">
+          <article class="role"><div class="role-date">June 2026 · Chennai, India</div><div><h3>Earth Tekniks</h3><div class="role-title">Embedded Systems Intern</div><ul><li>Engineered STM32F411 firmware for an industrial optical thickness measurement system.</li><li>Interfaced a 3,648-pixel TCD1304 CCD, configured synchronized 2 MHz timing, and processed 4,000 ADC samples per frame.</li><li>Developed a custom SPI OLED driver, integrated USB CDC, calibrated sensors, and validated product performance.</li></ul></div></article>
+          <article class="role"><div class="role-date">Dec 2024 – Jan 2025 · Mahendragiri, India</div><div><h3>ISRO-IPRC</h3><div class="role-title">Embedded & Instrumentation Intern</div><ul><li>Observed industrial sensor interfacing and calibration for pressure transducers and thermocouples.</li><li>Learned PLC control, automation workflows, and electrical maintenance for high-pressure test-stand operations.</li><li>Shadowed instrumentation staff and learned about SCADA HMI monitoring and industrial signal conditioning.</li></ul></div></article>
+          <article class="role"><div class="role-date">Apr 2025 – Jan 2026 · Vellore, India</div><div><h3>Team Vyadh · Student Rover Team</h3><div class="role-title">Junior Core · Payload Sub-system</div><ul><li>Assembled hardware and PCBs, soldered components, and crimped connectors for the payload module.</li><li>Developed STM32 traversal firmware in Embedded C for environmental sensors over I2C and SPI.</li><li>Integrated subsystems and debugged hardware for reliable real-time data acquisition.</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Tools of the trade</div><h2>Skills & toolkit.</h2></div><p class="section-note">A combined view of the technical skills listed across my embedded and VLSI resumes.</p></div>
+        <div class="skills-grid">
+          <div class="skill-box"><h3>Programming & HDL</h3><p>C, C++, Embedded C, Verilog, VHDL, MATLAB, Python</p></div>
+          <div class="skill-box"><h3>Microcontrollers</h3><p>STM32F103, STM32F411, ESP32, ESP8266, 8051; FreeRTOS</p></div>
+          <div class="skill-box"><h3>Protocols & peripherals</h3><p>CAN, SPI, UART, I2C, 1-Wire, ADC, DMA, timers, PWM, GPIO, interrupts, USB CDC</p></div>
+          <div class="skill-box"><h3>FPGA, DSP & IC design</h3><p>Intel Cyclone IV, Quartus Prime, adaptive LMS, Cadence Virtuoso, Spectre, Assura layout, LVS, DRC</p></div>
+          <div class="skill-box"><h3>PCB & instrumentation</h3><p>KiCad, oscilloscope, logic analyzer, PLC, SCADA, PCB assembly, soldering, hardware bring-up</p></div>
+          <div class="skill-box"><h3>Software familiarity</h3><p>Altium, STM32CubeIDE, Keil uVision, Multisim, MATLAB; embedded debugging</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recognition">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Recognition</div><h2>A win worth sharing.</h2></div></div>
+        <div class="award"><div class="award-icon" aria-hidden="true">1</div><div><strong>1st Place · ElectroHack Intra-College Hackathon</strong><span>Hardware track.</span></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div><div class="kicker">Contact</div><h2>Have a project<br>in mind?</h2><p class="contact-copy">I’m interested in embedded firmware, device drivers, industrial automation, FPGA, and VLSI engineering. Feel free to reach out.</p><a class="button primary" href="mailto:nagarajanmn2006@gmail.com">Email me ↗</a></div>
+        <div class="contact-links">
+          <a href="mailto:nagarajanmn2006@gmail.com">Email <span>nagarajanmn2006@gmail.com ↗</span></a>
+          <a href="https://linkedin.com/in/nagarajan-m24" target="_blank" rel="noreferrer">LinkedIn <span>nagarajan-m24 ↗</span></a>
+          <a href="https://github.com/NagarajanM24" target="_blank" rel="noreferrer">GitHub <span>NagarajanM24 ↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> Nagarajan M</span><span>From the schematic to the bench.</span></footer>
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filters.forEach((button) => button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+      filters.forEach((item) => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); });
+      projects.forEach((project) => { project.hidden = category !== 'all' && project.dataset.category !== category; });
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
