@@ -13,4 +13,9 @@ GitHub Pages serves the site from the root of the `main` branch. Edit `index.htm
 
 ## Project notes
 
-The Avionics card is marked in progress; its technical details can be added when ready. The Smart Grid Fault Classification project is an edge-and-cloud prototype. Its Arc_SPEF class uses a synthetic sample.
+The Avionics card is marked in progress; its technical details can be added when ready.
+
+**To Complete:**
+PCB Project 
+ASIC project-1
+Analog ASIC project-2
